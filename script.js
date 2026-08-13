@@ -417,7 +417,7 @@ window.addEventListener('load', () => {
 
 // Easter egg
 let konamiBuffer = [];
-const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 document.addEventListener('keydown', e => {
   konamiBuffer.push(e.key);
   konamiBuffer = konamiBuffer.slice(-10);
@@ -489,7 +489,7 @@ const achieveData = {
   },
 };
 
-window.openAchieveModal = function(eventId) {
+window.openAchieveModal = function (eventId) {
   const data = achieveData[eventId];
   if (!data) return;
   const modal = document.getElementById('achieveModal');
@@ -503,7 +503,7 @@ window.openAchieveModal = function(eventId) {
   document.body.style.overflow = 'hidden';
 };
 
-window.closeAchieveModal = function() {
+window.closeAchieveModal = function () {
   document.getElementById('achieveModal')?.classList.remove('open');
   document.body.style.overflow = '';
 };
@@ -515,7 +515,7 @@ document.addEventListener('keydown', e => {
 // ========================================
 // RESEARCH EXPAND TOGGLE
 // ========================================
-window.toggleResearchDetails = function() {
+window.toggleResearchDetails = function () {
   const panel = document.getElementById('researchDetailsPanel');
   const btn = document.getElementById('researchToggleBtn');
   const txt = document.getElementById('researchToggleText');

@@ -255,6 +255,21 @@ This portfolio is open source and available for personal use. Feel free to fork 
 
 ---
 
+## 🔍 Code Audit & Quality Analysis
+
+A comprehensive audit was performed covering security, SEO metadata, keyboard accessibility (a11y), console log character encoding, and performance optimizations. 
+
+For full details on the audit findings and implemented changes, see:
+👉 [CODE_ANALYSIS_AND_CHANGES.md](file:///c:/Users/HP/OneDrive/Desktop/PORTFOLIO/portfolio/CODE_ANALYSIS_AND_CHANGES.md)
+
+### Key Improvements Made:
+- **Security Hardening**: Added `rel="noopener"` to all external links (`target="_blank"`) to prevent reverse tabnabbing vulnerabilities.
+- **Accessibility (a11y)**: Added `tabindex="0"`, `role="button"`, and keyboard listeners (`Enter`/`Space`) for modal achievement cards and mobile menu `aria-expanded` state handling.
+- **Console Log Cleanliness**: Fixed Mojibake UTF-8 character encoding corruption in Developer Console logs.
+- **Social Media Cards (SEO)**: Configured OpenGraph (`og:*`) and Twitter Card metadata for rich link previews on LinkedIn, WhatsApp, and X.
+
+---
+
 **Built with ❤️ using HTML5, CSS3, and Vanilla JavaScript**
 
-*Last Updated: February 2026*
+*Last Updated: August 2026*
