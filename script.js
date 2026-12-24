@@ -561,3 +561,55 @@ window.toggleResearchDetails = function () {
   });
   document.body.insertBefore(scene, document.body.firstChild);
 })();
+
+// ========================================
+// SIGNATURE MOTION — scroll progress + subtle pointer lighting
+// ========================================
+(function initSignatureMotion() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const progress = document.createElement('div');
+  progress.id = 'scrollProgress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progress);
+
+  let scrollTicking = false;
+  const updateProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    progress.style.width = percent + '%';
+    scrollTicking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      requestAnimationFrame(updateProgress);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+  updateProgress();
+
+  if (reduceMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const aura = document.createElement('div');
+  aura.className = 'cursor-aura';
+  aura.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(aura);
+
+  let pointerFrame = false;
+  document.addEventListener('pointermove', event => {
+    if (pointerFrame) return;
+    pointerFrame = true;
+    requestAnimationFrame(() => {
+      aura.style.left = event.clientX + 'px';
+      aura.style.top = event.clientY + 'px';
+      document.querySelectorAll('.project-card,.innovation-card,.paper-card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (event.clientX >= rect.left && event.clientX <= rect.right &&
+            event.clientY >= rect.top && event.clientY <= rect.bottom) {
+          card.style.setProperty('--pointer-x', (event.clientX - rect.left) + 'px');
+          card.style.setProperty('--pointer-y', (event.clientY - rect.top) + 'px');
+        }
+      });
+      pointerFrame = false;
+    });
+  }, { passive: true });
+})();
