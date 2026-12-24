@@ -613,3 +613,33 @@ window.toggleResearchDetails = function () {
     });
   }, { passive: true });
 })();
+
+
+// ========================================
+// MAGNETIC BUTTONS + CARD SPOTLIGHT POLISH
+// ========================================
+(function initMicroInteractions() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (reduceMotion || !finePointer) return;
+
+  document.querySelectorAll('.btn-primary,.btn-resume').forEach(button => {
+    button.addEventListener('pointermove', event => {
+      const rect = button.getBoundingClientRect();
+      const dx = (event.clientX - rect.left - rect.width / 2) * 0.10;
+      const dy = (event.clientY - rect.top - rect.height / 2) * 0.10;
+      button.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    });
+    button.addEventListener('pointerleave', () => {
+      button.style.transform = '';
+    });
+  });
+
+  document.querySelectorAll('.project-card,.innovation-card,.paper-card').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--pointer-x', (event.clientX - rect.left) + 'px');
+      card.style.setProperty('--pointer-y', (event.clientY - rect.top) + 'px');
+    }, { passive:true });
+  });
+})();
