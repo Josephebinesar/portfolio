@@ -1835,3 +1835,74 @@ body.light-mode .skb-pct { color:var(--accent-blue); }
     .why-grid { grid-template-columns:1fr; }
 }
 
+
+/* =========================================================
+   PORTFOLIO REFINEMENT — EDITORIAL, RECRUITER-FIRST DESIGN
+   ========================================================= */
+:root {
+  --bg-primary:#080b0a; --bg-secondary:#0d1210; --bg-tertiary:#141b17;
+  --bg-card:rgba(17,24,20,.88); --bg-card-hover:rgba(22,31,25,.96);
+  --text-primary:#f4f7f4; --text-secondary:#a8b4aa; --text-muted:#78847a;
+  --accent-cyan:#b7f36b; --accent-pink:#b7f36b; --accent-purple:#8dc94a;
+  --accent-blue:#b7f36b; --accent-gold:#e3f4c7; --accent-green:#b7f36b;
+  --accent-primary:#b7f36b; --accent-secondary:#d4e6bd;
+  --accent-gradient:linear-gradient(120deg,#b7f36b,#e3f4c7);
+  --accent-gradient-2:linear-gradient(120deg,#b7f36b,#8dc94a);
+  --border-color:rgba(183,243,107,.13); --border-hover:rgba(183,243,107,.45);
+  --font-display:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg-primary);color:var(--text-primary);letter-spacing:-.012em}
+::selection{background:#b7f36b;color:#080b0a}
+.navbar{background:rgba(8,11,10,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-logo{color:#b7f36b;font-family:var(--font-display);font-weight:800;letter-spacing:-.08em}
+.nav-link{font-size:.83rem;font-weight:500}
+.nav-link.active,.nav-link:hover{color:#b7f36b}
+.btn-resume,.btn-primary{background:#b7f36b;color:#0a1008;border:1px solid #b7f36b;box-shadow:none;font-weight:750}
+.btn-resume:hover,.btn-primary:hover{background:#d0f89a;color:#0a1008;transform:translateY(-2px);box-shadow:0 10px 28px rgba(183,243,107,.15)}
+.hero{min-height:min(900px,100svh);padding-top:120px;background:radial-gradient(ellipse at 76% 36%,rgba(183,243,107,.08),transparent 34%),linear-gradient(180deg,#080b0a 0%,#0a100d 100%)}
+.hero-container{max-width:1240px;gap:clamp(2rem,6vw,6rem)}
+.hero-content{max-width:720px}
+.hero-badge{background:rgba(183,243,107,.07);border:1px solid rgba(183,243,107,.2);color:#d8f6b4;letter-spacing:.04em;font-size:.75rem;font-weight:650}
+.hero-badge-dot{background:#b7f36b;box-shadow:0 0 12px #b7f36b}
+.hero-title{font-size:clamp(3.1rem,7vw,6.2rem);line-height:.99;letter-spacing:-.075em;font-weight:800;max-width:850px}
+.gradient-text{background:linear-gradient(110deg,#b7f36b 5%,#e3f4c7 90%);-webkit-background-clip:text;background-clip:text}
+.hero-roles{color:#c6d1c8;font-size:clamp(.95rem,1.5vw,1.12rem)}
+.role-tag{color:#d5e6d7;font-weight:550}
+.hero-description{max-width:610px;color:#b4c0b6;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.8}
+.highlight-text{color:#d5f6ad}
+.hero-project-note{max-width:610px;color:#89978c;line-height:1.75}
+.feelup-link{color:#c5f58d;text-decoration-color:rgba(197,245,141,.45)}
+.hero-location{color:#8e9a90;font-size:.86rem}
+.btn-secondary,.btn-ghost{border-radius:999px;box-shadow:none}
+.hero-link{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.09);color:#c5d0c7}
+.hero-link:hover{border-color:#b7f36b;color:#b7f36b;background:rgba(183,243,107,.06)}
+.profile-photo-ring{border-color:rgba(183,243,107,.45)}
+.profile-photo-container{border:1px solid rgba(255,255,255,.15);box-shadow:0 25px 90px rgba(0,0,0,.4)}
+.profile-float-badge{background:#111a13;border:1px solid rgba(183,243,107,.24);color:#d9e9d9;box-shadow:0 12px 35px rgba(0,0,0,.3)}
+.section{padding-top:clamp(5rem,9vw,8rem);padding-bottom:clamp(5rem,9vw,8rem)}
+.section-alt{background:#0b100d}
+.section-title{letter-spacing:-.055em;font-weight:800}
+.section-subtitle{color:#8e9b90}
+.about-para{color:#b2beb4;line-height:1.9}
+.about-para strong{color:#f0f6ef}
+.stat-card,.project-card,.paper-card,.innovation-card,.achievement-card{background:linear-gradient(145deg,rgba(20,29,23,.94),rgba(12,17,14,.96));border:1px solid rgba(255,255,255,.075);box-shadow:0 14px 40px rgba(0,0,0,.16)}
+.stat-number{color:#c6f58e}
+.stat-label{color:#8e9b90}
+.about-highlight{background:rgba(183,243,107,.055);border:1px solid rgba(183,243,107,.18)}
+.about-highlight svg{color:#b7f36b}
+.project-card:hover,.paper-card:hover,.innovation-card:hover{border-color:rgba(183,243,107,.4);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+a{transition:color .2s ease,border-color .2s ease,background .2s ease,transform .2s ease}
+:focus-visible{outline:2px solid #b7f36b;outline-offset:4px}
+@media(max-width:760px){
+ .hero{padding-top:105px;min-height:auto}
+ .hero-title{font-size:clamp(2.8rem,14vw,4.6rem)}
+ .hero-container{gap:2.5rem}
+ .hero-image-side{order:-1}
+ .hero-content{text-align:left}
+ .hero-cta,.hero-links{justify-content:flex-start;flex-wrap:wrap}
+ .section{padding-top:4.5rem;padding-bottom:4.5rem}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
