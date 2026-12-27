@@ -2033,3 +2033,14 @@ body { overflow-x:hidden; }
   .hero::after { animation:none!important; }
   .nav-link::after { transition:none!important; }
 }
+
+
+/* Software-engineering portfolio: categorized skill cards and participation */
+.skill-category-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+.skill-category-card { min-width:0; padding:1.5rem; border:1px solid var(--border-color); border-radius:var(--radius-xl); background:var(--bg-card); }
+.skill-category-card h3 { margin:0 0 1rem; color:var(--text-primary); font-size:1rem; font-weight:800; }
+.skill-category-tags { display:flex; flex-wrap:wrap; gap:.55rem; }
+.participation-list { margin-top:1.5rem; padding:1.5rem; border:1px solid var(--border-color); border-radius:var(--radius-xl); background:var(--bg-card); }
+.participation-list h3 { margin:0 0 .75rem; color:var(--text-primary); font-size:1rem; }
+.participation-list ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem 1.5rem; margin:0; padding-left:1.2rem; color:var(--text-secondary); }
+@media(max-width:600px) { .skill-category-grid,.participation-list ul { grid-template-columns:1fr; } }
