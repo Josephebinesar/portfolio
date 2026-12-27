@@ -139,6 +139,9 @@
         .cta-mini h3 { font-size: 1rem; font-weight: 800; margin-bottom: .35rem; }
         .cta-mini p { font-size: .85rem; color: var(--text-secondary); margin-bottom: 1rem; }
 
+        .resume-skill-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+        @media(max-width:600px) { .resume-skill-groups { grid-template-columns:1fr; } }
+
         @media(max-width:768px) {
             .highlights-grid { grid-template-columns: 1fr; }
             .hl-full { grid-column: auto; }
